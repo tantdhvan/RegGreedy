@@ -1,0 +1,4 @@
+[kic] loaded cost cache=results/timer-rerun-20261128/kic/local-grqc-locked/costs/grqc_l0.50.cost scale=3.175 queries=15726
+[kic] dataset=grqc n=5242 arcs=28980 topology=undirected-expanded k=3 budget=104 mc_select=100 mc_eval=1000 mc_cost=100 threads=8
+[kic] live-world build seconds=0.124786
+[kic] wrote results/timer-rerun-20261128/kic/local-grqc-locked/raw/grqc_b0.02_l0.50_r6.csv

@@ -1,0 +1,2 @@
+[product-revenue] dataset=wiki-vote n=7115 arcs=103689 k=3 budget=213 rho=0.5 alpha_seed=492943153182109168 cost_seed=12292239419663142188 threads=16
+[product-revenue] wrote D:\sr\paper-drafts\2026-k-submodular-modular\experiments\results\timer-rerun-20261128\product\wiki-vote\raw\wiki-vote_b0.03_r7.csv

@@ -1,0 +1,4 @@
+[kic] loaded cost cache=results/timer-rerun-20261128/kic/local-email-locked/costs/email_l0.50.cost scale=7.06 queries=3015
+[kic] dataset=email n=1005 arcs=25571 topology=directed k=3 budget=50 mc_select=100 mc_eval=1000 mc_cost=100 threads=8
+[kic] live-world build seconds=0.0714552
+[kic] wrote results/timer-rerun-20261128/kic/local-email-locked/raw/email_b0.05_l0.50_r5.csv

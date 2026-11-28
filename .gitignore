@@ -1,0 +1,10 @@
+/bin/
+/data/raw/*.txt
+/data/raw/*.txt.gz
+/data/raw/*.tsv
+!/data/raw/manifest.tsv
+/results/headline-reproduction/
+/results/smoke/
+__pycache__/
+*.py[cod]
+.pytest_cache/

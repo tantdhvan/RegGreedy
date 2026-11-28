@@ -1,0 +1,32 @@
+{
+  "application": "k-IC",
+  "results_root": "results\\timer-rerun-20261128\\kic",
+  "datasets": [
+    "email",
+    "grqc"
+  ],
+  "dataset_display": {
+    "email": "Email-Eu-core",
+    "grqc": "ca-GrQc"
+  },
+  "rho": 0.5,
+  "raw_rows": {
+    "email": 200,
+    "grqc": 200
+  },
+  "algorithms": [
+    "RegGreedy",
+    "Random",
+    "Lazy RegGreedy",
+    "Threshold RegGreedy"
+  ],
+  "metrics": [
+    "objective",
+    "queries",
+    "runtime"
+  ],
+  "ci": "two-sided 95% Student-t interval over ten replicates",
+  "threshold_epsilon": 0.1,
+  "threshold_multiplier": 1.9,
+  "log_ci_rendering": "for runtime panels, nonpositive/lower-than-observed CI bounds are clipped to the minimum observed positive runtime and marked with downward triangles; summary CSV keeps the full interval"
+}

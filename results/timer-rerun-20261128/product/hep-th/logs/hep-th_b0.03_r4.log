@@ -1,0 +1,2 @@
+[product-revenue] dataset=hep-th n=9877 arcs=51946 k=3 budget=296 rho=0.5 alpha_seed=13763441833400457648 cost_seed=5410012641679611964 threads=16
+[product-revenue] wrote D:\sr\paper-drafts\2026-k-submodular-modular\experiments\results\timer-rerun-20261128\product\hep-th\raw\hep-th_b0.03_r4.csv

@@ -1,0 +1,5 @@
+dataset	path	input_topology	experimental_representation	k	model
+email	email-Eu-core.txt	directed	retained-arcs	3	k-IC, p=1/indegree(v)
+grqc	ca-GrQc.txt	undirected	both-arc-directions	3	k-IC, p=1/indegree(v)
+hep-th	ca-HepTh.txt	undirected-collaboration	both-endpoint-directions-retained-after-dedup-and-self-loop-removal	3	exact-product-revenue
+wiki-vote	Wiki-Vote.txt	directed	retained-arcs	3	exact-product-revenue

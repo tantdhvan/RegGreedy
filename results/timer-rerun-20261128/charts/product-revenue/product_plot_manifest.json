@@ -1,0 +1,30 @@
+{
+  "results_root": "results\\timer-rerun-20261128\\product",
+  "datasets": [
+    "hep-th",
+    "wiki-vote"
+  ],
+  "rhos": [
+    0.5
+  ],
+  "raw_rows": {
+    "hep-th": 200,
+    "wiki-vote": 200
+  },
+  "algorithms": [
+    "RegGreedy",
+    "Random",
+    "Lazy RegGreedy",
+    "Threshold RegGreedy"
+  ],
+  "metrics": [
+    "objective",
+    "queries",
+    "runtime"
+  ],
+  "ci": "fixed-instance objectives/queries; ten timing repetitions per method",
+  "threshold_epsilon": 0.1,
+  "threshold_multiplier": 1.9,
+  "x_axis": "budget_fraction_percent",
+  "log_ci_rendering": "for runtime panels, nonpositive/lower-than-observed CI bounds are clipped to the minimum observed positive runtime and marked with downward triangles; summary CSV keeps the full interval"
+}
