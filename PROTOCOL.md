@@ -63,9 +63,11 @@ sweep is run.
 
 ## Track A: standard k-IC
 
-Email-Eu-core is used as directed. The undirected ca-GrQc edge list is
-expanded into both arc directions before incoming degrees and probabilities
-are computed. For every retained arc \((u,v)\),
+Email-Eu-core is used as directed. The ca-GrQc input is treated as
+undirected: the loader inserts both orientations and deduplicates ordered
+pairs before computing incoming degrees and probabilities. Its 12 self-loops
+each contribute one retained arc, yielding 28,980 arcs from 14,496 source
+edges. For every retained arc \((u,v)\),
 
 \[
 p_{uv}=1/\deg^-(v).
@@ -125,10 +127,10 @@ from \(\operatorname{Unif}(0.25,0.75)\) with a recorded seed and reused for
 all methods and budgets.
 
 ca-HepTh is an undirected collaboration graph. The downloaded file contains
-both endpoint directions for each non-self edge; the current product-revenue
-implementation deduplicates directed records, removes self-loops, and retains
-both directions as experimental arcs. It does not claim that the original
-collaboration relation is semantically directed. Wiki-Vote is used as a
+both endpoint directions for each non-self edge; the product-revenue loader
+deduplicates directed records and removes the 25 self-loops, yielding 51,946
+experimental arcs. It does not claim that the original collaboration relation
+is semantically directed. Wiki-Vote is used as a
 directed graph.
 
 Exact singleton calibration is
@@ -151,21 +153,28 @@ objective and query counts are fixed for each dataset-budget cell.
 
 ## Query and time accounting
 
-One query is one invocation of \(f(\cdot)\). Arithmetic inside an invocation,
-explicit cost lookups, comparisons, and post-run evaluation are not additional
-queries. Random has zero value-oracle queries by design.
+For k-IC, each actual value-oracle call to the fixed selection surrogate
+counts as one query; per-method singleton initialization is included. For
+product revenue, the counter records exact candidate-marginal evaluations.
+Each is counted as one value-oracle-equivalent query because, with the current
+value cached, evaluating a marginal requires one value-oracle call at the
+candidate assignment. The runner computes these marginals incrementally from
+the application state rather than invoking a black-box value function.
+Arithmetic, explicit cost lookups, comparisons, and post-run objective
+evaluation are not additional queries. Random makes zero value-oracle queries.
 
-Construction time starts after shared graph/application setup and allocation
-of the output assignment and objective state. It includes the method's
-selection work, value-oracle work, and lazy-heap population. For k-IC, the
-per-method singleton-oracle initialization is also timed; the pair-indexed
-RegGreedy timer starts before its pair heap is populated. It excludes graph
-parsing, graph preprocessing, live-world generation, alpha/weight generation,
-cost generation or loading, and final objective evaluation. Random timing
-covers its candidate sampling, shuffling, and label-assignment work after
-output storage has been allocated. Runtime numbers are intended for
-within-environment comparison; new timing reports should record CPU, compiler,
-optimization flags, and OpenMP thread count.
+The greedy-method runtimes cover solution construction; for k-IC, each
+method's singleton initialization is timed separately and added to its
+construction time. Shared graph/application setup, live-world generation,
+alpha/weight generation, cost calibration/loading, and final objective
+evaluation are excluded. The exact start/stop points are implemented in the
+two runner sources. Random's timers start before candidate and output storage
+is allocated. The k-IC Random timer includes selected-cost aggregation before
+it stops, whereas the product-revenue Random timer stops after assignment
+construction and before objective/cost evaluation. Thus these Random timing
+boundaries differ slightly by application; Random is only a feasibility
+reference. Record CPU, compiler, optimization flags, and OpenMP thread count
+for timing reports.
 
 ## Aggregation and uncertainty
 

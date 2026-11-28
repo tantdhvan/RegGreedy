@@ -8,14 +8,15 @@ the runners. The downloaded graph SHA-256 values are recorded in
 them before the experiment runners start.
 
 - `email-Eu-core.txt` is directed and is used directly for k-IC.
-- `ca-GrQc.txt` is an undirected collaboration edge list. The k-IC runner
-  expands each retained edge into both arc directions before assigning
-  (p_{uv}=1/\deg^-(v)).
+- `ca-GrQc.txt` is an undirected collaboration edge list. The k-IC loader
+  inserts both orientations and deduplicates ordered arcs; each of its 12
+  self-loops contributes one retained arc. This yields 28,980 arcs from 14,496
+  source edges before assigning (p_{uv}=1/\deg^-(v)).
 - `ca-HepTh.txt` is an undirected collaboration edge list whose downloaded
   records contain both endpoint directions for each non-self edge. The
-  product-revenue runner deduplicates directed records, removes self-loops,
-  and retains both directions as experimental arcs; this is not a claim that
-  the original collaboration relation is semantically directed.
+  product-revenue loader deduplicates directed records and removes the 25
+  self-loops, yielding 51,946 experimental arcs; this is not a claim that the
+  original collaboration relation is semantically directed.
 - `Wiki-Vote.txt` is directed and is used directly for product revenue.
 
 Download URLs:

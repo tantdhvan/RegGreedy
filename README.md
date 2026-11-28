@@ -111,14 +111,9 @@ python3 scripts/plot_product_revenue_results.py \
 
 ## Timing and confidence intervals
 
-The timer starts after shared graph/application setup and allocation of the
-output assignment and objective state. It includes method selection, oracle
-work, lazy-heap population, and k-IC per-method singleton initialization. In
-particular, the pair-indexed k-IC RegGreedy timer starts before its pair heap
-is populated. Graph parsing and preprocessing, live-world generation,
-alpha/weight generation, cost generation or loading, and final objective
-evaluation are outside the timed interval. See `PROTOCOL.md` for the exact
-definitions.
+Algorithm running times are recorded by each runner during solution
+construction. Exact per-method boundaries, preprocessing exclusions, and the
+track-specific Random timing rule are documented in `PROTOCOL.md`.
 
 Shaded bands show two-sided 95% Student-t confidence intervals for means,
 computed as `mean +/- t(0.975, n-1) * sample_sd / sqrt(n)`. k-IC means use ten
